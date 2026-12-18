@@ -1,1 +1,1 @@
-{"description":"AmeEnFlix shared catalog server (Node.js, no dependencies)","engines":{"node":">=18"},"main":"server.js","name":"ameenflix-server","scripts":{"start":"node server.js"},"version":"1.0.0"}
+Add start script to package.json{"description":"AmeEnFlix shared catalog server (Node.js, no dependencies)","engines":{"node":">=18"},"main":"server.js","name":"ameenflix-server","scripts":{"start":"node server.js"},"version":"1.0.0"}
