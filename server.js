@@ -85,6 +85,16 @@ const server = http.createServer(async (req, res) => {
   const canWrite = me && (me.role === 'owner' || me.role === 'admin');
 
   try {
+    // App update notice (v7.4): owner sets these env vars on the host
+    // (Render > Environment) when a new APK is ready. Defaults match v7.4,
+    // so no notice shows until APP_LATEST_CODE is raised above 56.
+    if (p === '/api/appversion' && req.method === 'GET')
+      return send(res, 200, { ok: true,
+        latestVersion: process.env.APP_LATEST_VERSION || '7.4',
+        latestCode: Number(process.env.APP_LATEST_CODE) || 56,
+        apkUrl: process.env.APP_APK_URL || '',
+        note: process.env.APP_UPDATE_NOTE || '' });
+
     if (p === '/' || p === '/health') return send(res, 200, { ok: true, app: 'AmeEnFlix server', items: db.items.length });
 
 
